@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Participant - Live Quiz App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>🎯 Live Quiz</h1>
+      <div class="header-right">
+        <span id="participantName" class="participant-name"></span>
+        <a href="index.html" class="back-link">← Exit</a>
+      </div>
+    </header>
+
+    <main class="participant-content">
+      <!-- Join Screen -->
+      <section id="joinScreen" class="screen active">
+        <div class="join-container">
+          <h2>Join the Quiz</h2>
+          <p>Enter your name to participate</p>
+          <input type="text" id="nameInput" placeholder="Enter your name..." class="form-input">
+          <button id="joinBtn" class="btn btn-primary btn-large">Join Quiz</button>
+          
+          <div class="help-box">
+            <h4>Need Help?</h4>
+            <p>Click the Support button at the bottom right for assistance</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Waiting Screen -->
+      <section id="waitingScreen" class="screen">
+        <div class="waiting-container">
+          <h2>Waiting for Quiz to Start...</h2>
+          <div class="waiting-animation">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+          <p>Admin will start the quiz soon</p>
+          <p class="participant-count">Participants: <span id="waitingCount">1</span></p>
+        </div>
+      </section>
+
+      <!-- Quiz Screen -->
+      <section id="quizScreen" class="screen">
+        <div class="quiz-container">
+          <div class="quiz-header">
+            <div class="question-counter">
+              <span id="questionNumber">1</span> / <span id="totalQuestionCount">10</span>
+            </div>
+            <div class="quiz-timer">
+              <span id="timer">Time: --</span>
+            </div>
+          </div>
+
+          <div class="question-section">
+            <h2 id="questionText" class="question-text"></h2>
+            <div id="optionsContainer" class="options-container"></div>
+            <button id="submitAnswerBtn" class="btn btn-primary btn-large" disabled>Submit Answer</button>
+            <p id="feedback" class="feedback"></p>
+          </div>
+
+          <aside class="sidebar">
+            <div class="score-card">
+              <h4>Your Score</h4>
+              <p class="score" id="myScore">0</p>
+            </div>
+            <div class="leaderboard-mini">
+              <h4>Top 5 Ranking</h4>
+              <div id="topRanking" class="top-ranking">
+                <p class="empty-state">No scores yet</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Results Screen -->
+      <section id="resultsScreen" class="screen">
+        <div class="results-container">
+          <h2>Quiz Completed!</h2>
+          <div class="final-score">
+            <p>Your Final Score:</p>
+            <h1 id="finalScore">0</h1>
+          </div>
+
+          <div class="final-leaderboard">
+            <h3>Final Rankings</h3>
+            <div id="finalLeaderboard" class="leaderboard-table">
+              <div class="leaderboard-header">
+                <div class="rank">Rank</div>
+                <div class="name">Name</div>
+                <div class="score">Score</div>
+              </div>
+              <div id="finalRanks" class="leaderboard-rows"></div>
+            </div>
+          </div>
+
+          <div class="results-actions">
+            <a href="participant.html" class="btn btn-primary">Join Again</a>
+            <a href="index.html" class="btn btn-secondary">Go Home</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Support Button & Modal -->
+    <div class="support-button" id="supportBtn" title="Click for support">
+      <span>💬</span>
+    </div>
+
+    <div id="supportModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Support & Help</h3>
+          <span class="close">&times;</span>
+        </div>
+        <div class="modal-body">
+          <div class="support-tabs">
+            <button class="tab-btn active" data-tab="faq">FAQ</button>
+            <button class="tab-btn" data-tab="contact">Contact</button>
+          </div>
+
+          <div id="faq" class="tab-content active">
+            <div class="faq-item">
+              <h4>How do I join the quiz?</h4>
+              <p>Enter your name and click "Join Quiz" to start participating.</p>
+            </div>
+            <div class="faq-item">
+              <h4>Can I change my answer?</h4>
+              <p>Yes, you can select a different option before submitting.</p>
+            </div>
+            <div class="faq-item">
+              <h4>How is the score calculated?</h4>
+              <p>Each correct answer gives you 10 points.</p>
+            </div>
+            <div class="faq-item">
+              <h4>What if I get disconnected?</h4>
+              <p>Your score is saved. You can rejoin with the same name.</p>
+            </div>
+          </div>
+
+          <div id="contact" class="tab-content">
+            <div class="form-group">
+              <label>Message:</label>
+              <textarea id="supportMessage" placeholder="Describe your issue..."></textarea>
+            </div>
+            <button id="sendSupportBtn" class="btn btn-primary">Send Message</button>
+            <p class="success-message" style="display:none;">Message sent! Admin will respond soon.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>Live Quiz App | Have fun!</p>
+    </footer>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+  <script>
+    // Initialize participant interface
+    initializeParticipant();
+  </script>
+</body>
+</html>

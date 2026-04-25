@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Live Quiz App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>👨‍💼 Admin Panel</h1>
+      <a href="index.html" class="back-link">← Back Home</a>
+    </header>
+
+    <main class="admin-content">
+      <div class="admin-layout">
+        <!-- Questions Management Section -->
+        <section class="questions-section">
+          <h2>Question Management</h2>
+          
+          <div class="add-question-form">
+            <h3>Add New Question</h3>
+            <div class="form-group">
+              <label>Question Text:</label>
+              <textarea id="questionText" placeholder="Enter question..."></textarea>
+            </div>
+
+            <div class="options-container">
+              <div class="form-group">
+                <label>Option 1:</label>
+                <input type="text" class="option-input" placeholder="Option 1">
+              </div>
+              <div class="form-group">
+                <label>Option 2:</label>
+                <input type="text" class="option-input" placeholder="Option 2">
+              </div>
+              <div class="form-group">
+                <label>Option 3:</label>
+                <input type="text" class="option-input" placeholder="Option 3">
+              </div>
+              <div class="form-group">
+                <label>Option 4:</label>
+                <input type="text" class="option-input" placeholder="Option 4">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Correct Answer:</label>
+              <select id="correctAnswer">
+                <option value="">Select correct option</option>
+                <option value="0">Option 1</option>
+                <option value="1">Option 2</option>
+                <option value="2">Option 3</option>
+                <option value="3">Option 4</option>
+              </select>
+            </div>
+
+            <button id="addQuestionBtn" class="btn btn-primary">+ Add Question</button>
+          </div>
+
+          <div class="questions-list">
+            <h3>Questions List</h3>
+            <div id="questionsList" class="list-items">
+              <p class="empty-state">No questions yet. Add your first question!</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quiz Control Section -->
+        <section class="control-section">
+          <h2>Quiz Control</h2>
+          
+          <div class="stats-container">
+            <div class="stat-card">
+              <span class="stat-label">Total Questions</span>
+              <span class="stat-value" id="totalQuestions">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Participants</span>
+              <span class="stat-value" id="participantCount">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Quiz Status</span>
+              <span class="stat-value" id="quizStatus">Inactive</span>
+            </div>
+          </div>
+
+          <div class="control-buttons">
+            <button id="startQuizBtn" class="btn btn-success" disabled>▶ Start Quiz</button>
+            <button id="nextQuestionBtn" class="btn btn-info" disabled>⏭ Next Question</button>
+            <button id="endQuizBtn" class="btn btn-danger" disabled>⏹ End Quiz</button>
+          </div>
+
+          <!-- Current Question Display -->
+          <div id="currentQuestionDisplay" class="current-question" style="display:none;">
+            <h3>Current Question</h3>
+            <div class="question-display">
+              <p id="currentQuestionText"></p>
+              <div id="currentQuestionOptions" class="options-display"></div>
+              <p class="answer-stats" id="answerStats"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Participants & Leaderboard Section -->
+        <section class="leaderboard-section">
+          <h2>Live Leaderboard</h2>
+          <div id="leaderboard" class="leaderboard-table">
+            <div class="leaderboard-header">
+              <div class="rank">Rank</div>
+              <div class="name">Participant</div>
+              <div class="score">Score</div>
+            </div>
+            <div id="leaderboardRows" class="leaderboard-rows">
+              <p class="empty-state">Waiting for participants...</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Support/Messages Section -->
+        <section class="support-section">
+          <h2>Support Messages</h2>
+          <div id="supportMessages" class="messages-container">
+            <p class="empty-state">No messages yet</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Admin Panel | Live Quiz App v1.0</p>
+    </footer>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+  <script>
+    // Initialize admin panel
+    initializeAdmin();
+  </script>
+</body>
+</html>
